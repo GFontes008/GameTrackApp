@@ -1,0 +1,17 @@
+/* Estilos globais base da GameTrackApp */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #111827; /* cinzento escuro */
+  color: #f9fafb; /* quase branco */
+}
+
+#root {
+  min-height: 100vh;
+}
