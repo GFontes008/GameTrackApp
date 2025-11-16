@@ -1,73 +1,197 @@
-# React + TypeScript + Vite
+📘 GameTrackApp – README
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+GameTrackApp é uma aplicação web para mesas de Magic: the Gathering (especialmente Commander) que ajuda a evitar triggers esquecidos e a gerir o fluxo de jogo e vida de forma simples, colaborativa e rápida.
 
-Currently, two official plugins are available:
+📌 🔹 Proposta de Valor
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+One-liner:
 
-## React Compiler
+“GameTrackApp é uma app de mesa para Magic: the Gathering que lembra triggers, organiza fases e gere a vida dos jogadores num único dispositivo.”
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Descrição expandida:
+A GameTrackApp permite criar decks com triggers manuais, configurar mesas de Commander e acompanhar turnos, fases e vida dos jogadores. O foco principal é reduzir erros, evitar discussões e tornar o jogo mais fluído, especialmente em grupos onde triggers são frequentemente esquecidos.
 
-## Expanding the ESLint configuration
+👤 🔹 Público-Alvo
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Jogadores de Commander casual e semicompetitivo que jogam em papel.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Grupos que utilizam já o telemóvel para contagem de vida.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Mesas que têm dificuldades com:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+triggers esquecidos,
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+regras específicas por fase,
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+leitura de turnos e ordem de fases.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Não é para (v0.1):
+
+Jogadores de competitivo (Standard, Modern, Pioneer, etc.)
+
+Jogadores de Arena ou MTGO
+
+Sincronização entre múltiplos telemóveis
+
+Lojas com 20 mesas ao mesmo tempo
+
+❗ 🔹 Problemas que a GameTrackApp Resolve
+
+Triggers esquecidos (upkeep, landfall, end step, etc.)
+
+Discussões por triggers ou regras específicas de fase
+
+Gestão de vida dispersa (dado físico, apps diferentes, notas em papel)
+
+Falta de estrutura no fluxo do turno e fases
+
+🚫 🔹 Fora do Scope da v0.1 (Anti-Scope)
+
+A primeira versão não incluirá:
+
+Threat Radar
+
+Trigger Vision (aprendizagem inteligente)
+
+Integrações com Scryfall, Moxfield, Archidekt
+
+AI ou OCR para leitura automática de cartas
+
+Multiplayer online / sincronização via internet
+
+Estatísticas avançadas por deck ou jogador
+
+UI animada avançada ou efeitos gráficos complexos
+
+Tudo isto será considerado após o MVP estar sólido e funcional.
+
+🧩 🔹 Funcionalidades do MVP (v0.1)
+✔ Gestão de Decks
+
+Criar / editar / apagar decks
+
+Adicionar triggers manuais:
+
+Nome do trigger
+
+Fase onde ocorre (Upkeep, Main, Combat, End Step)
+
+Nota opcional
+
+✔ Setup de Jogo
+
+Selecionar nº de jogadores (2–4)
+
+Nome de cada jogador
+
+Escolher deck associado (opcional)
+
+✔ Ecrã de Jogo
+
+Contador de vida por jogador
+
+Turno atual
+
+Fase atual
+
+Lista de triggers relevantes para a fase atual
+
+Botões:
+
+“Próxima fase”
+
+“Passar turno”
+
+✔ Persistência
+
+Estado guardado em localStorage
+
+Decks e triggers não desaparecem após refresh
+
+Jogo pode ser retomado após recarregar página
+
+👉 🔹 Critérios para “MVP Pronto para Beta”
+
+A v0.1 é considerada pronta quando:
+
+É possível criar pelo menos um deck com triggers.
+
+É possível iniciar um jogo com 3–4 jogadores.
+
+O fluxo de fases funciona sem erros.
+
+Os triggers são apresentados corretamente nas fases adequadas.
+
+A contagem de vida funciona sempre.
+
+A app é totalmente utilizável num telemóvel em modo vertical.
+
+A app não crasha ao recarregar a página.
+
+Foi feito pelo menos um jogo real completo com o grupo.
+
+🌍 🔹 Visão a Longo Prazo (v1.x)
+
+No futuro, a GameTrackApp pretende tornar-se a app de referência para mesas de Commander, oferecendo:
+
+⭐ Trigger Vision
+
+Sistema inteligente que aprende automaticamente os triggers relevantes de cada deck através de jogos reais e adapta prioridades, ordem e chamadas de atenção.
+
+⭐ Threat Radar
+
+Módulo de avaliação de ameaça por jogador, criando uma visualização da “política da mesa”.
+
+⭐ Estatísticas por Deck & Playgroup
+
+Frequência de triggers
+
+Tempo médio de jogo
+
+Winrates
+
+Turnos críticos
+
+Análises de comportamento
+
+⭐ Integração com Bases de Dados
+
+Importação automática de listas de decks (Moxfield, Scryfall, Archidekt)
+
+Reconhecimento de triggers por carta
+
+⭐ UI Avançada e Animações
+
+Feedback visual para dano/vida estilo Playground
+
+Animações contextuais por fase
+
+Destaque automático para triggers críticos
+
+⚔️ 🔹 Diferenciação vs Outras Apps
+
+Existem dezenas de apps para Magic (Lotus, Manabox, LifeElk…), mas:
+
+GameTrackApp NÃO é apenas um contador de vida.
+
+É o primeiro assistente de mesa focado em:
+
+Triggers
+
+Fluxo de fases
+
+Turnos
+
+Qualidade da jogabilidade
+
+Consistência da mesa, e não do jogador individual
+
+No futuro, o diferencial é ainda maior com:
+
+Trigger Vision
+
+Threat Radar
+
+Perfis dinâmicos dos decks com base em jogos reais
+
+Nenhuma app atualmente aborda isto.
